@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Xedap.com</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+      .swiper-button-next, .swiper-button-prev {
+        background: rgba(255, 255, 255, 0.9);
+        width: 35px !important;
+        height: 35px !important;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      }
+      .swiper-button-next:after, .swiper-button-prev:after {
+        font-size: 14px !important;
+        font-weight: bold;
+      }
+      .btn-top { color: #0d6efd !important; }
+      .btn-bottom { color: #dc3545 !important; }
+    </style>
+  </head>
+  <body>
+
+<nav class="navbar p-0 d-flex flex-column" style="background-color: #0d6efd;">
+  <div class="container-fluid py-2 d-flex justify-content-between align-items-center">
+    <a class="navbar-brand text-white fw-bold" href="#">Xedap.com</a>
+
+    <div class="d-flex align-items-center gap-3">
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Tìm kiếm..." aria-label="Search" />
+        <button class="btn btn-outline-light" type="submit">Tìm</button>
+      </form>
+
+      <!-- Nút mở Giỏ hàng -->
+      <button class="btn btn-warning fw-bold position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+        🛒 Giỏ hàng
+        <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          0
+        </span>
+      </button>
+
+      <!-- Khu vực Đăng Nhập / Profile Người Dùng -->
+      <div id="user-area">
+        <a href="dangnhap.html" 
+           style="display: block; text-align: center; background-color: white; color: #0d6efd; padding: 6px 16px; text-decoration: none; border-radius: 4px; font-size: 0.9rem; font-weight: bold;">
+           Đăng Nhập
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-100 bg-white border-top border-bottom">
+    <div class="container-fluid">
+      <div class="navbar-expand">
+        <ul class="navbar-nav d-flex flex-row gap-3 py-2 justify-content-center">
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-dark fw-medium" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Sản phẩm
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Xe em bé</a></li>
+              <li><a class="dropdown-item" href="#">Xe địa hình</a></li>
+              <li><a class="dropdown-item" href="#">Xe gia đình</a></li>
+              <li><a class="dropdown-item" href="#">Xe thông thường</a></li>
+              <li><a class="dropdown-item" href="#">Thuê Xe</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-dark fw-medium" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Khuyến Mãi
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">10%</a></li>
+              <li><a class="dropdown-item" href="#">30%</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">50%</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-dark fw-medium" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Dịch vụ
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Chăm sóc khách hàng</a></li>
+              <li><a class="dropdown-item" href="#">Bảo hành xe đạp</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid p-0">
+  <div id="bannerCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <div class="carousel-item active" data-bs-interval="2000">
+        <img src="https://api.xedap.vn/Loc%20SEO/Banner/banner-xe-dap-nu.webp" class="d-block w-100" alt="Xe đạp nữ" style="max-height: 500px; width: 100%; object-fit: cover;">
+      </div>
+      <div class="carousel-item" data-bs-interval="2000">
+        <img src="https://api.xedap.vn/Loc%20SEO/Banner/banner-xe-dap-duong-pho.webp" class="d-block w-100" alt="Xe đạp đường phố" style="max-height: 500px; width: 100%; object-fit: cover;">
+      </div>
+      <div class="carousel-item" data-bs-interval="2000">
+        <img src="https://api.xedap.vn/Loc%20SEO/Banner/banner-xe-dap-be-trai.webp" class="d-block w-100" alt="Xe đạp bé trai" style="max-height: 500px; width: 100%; object-fit: cover;">
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+
+<div style="position: relative; width: 100%; min-height: 950px; display: flex; justify-content: center; align-items: center; overflow: hidden; font-family: sans-serif;">
+  <img src="https://api.xedap.vn/home/banner-home-ctkm-mobile-1920-2500.png" style="width: 100%; height: auto; display: block;" alt="Banner Nền">
+
+  <div style="position: absolute; width: 95%; max-width: 1400px; z-index: 20; display: flex; flex-direction: column; gap: 30px;">
+    
+    <div style="position: relative; padding: 0 40px;">
+      <h3 style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); margin-bottom: 10px;">Sản phẩm bán chạy</h3>
+      <div class="swiper swiperTop">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+              <img src="https://api.xedap.vn/products/RAPTOR/simba-4-orangeblack.jpg" style="width:100%; height:220px; object-fit:contain;" alt="Xe đạp">
+              <div style="padding: 10px;">
+                <h5 style="font-size: 0.9rem; height: 35px; overflow: hidden;">Xe đạp Cam SP1</h5>
+                <h5 style="color: #d0021c; font-size: 1rem;">10.000.000 đ</h5>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/GIANT/2025-escape-3-disc-mineralgreen_2.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Xe Giant SP2</h5><h5 style="color: #d0021c;">12.000.000 đ</h5></div></div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/RAPTOR/simba-4-orangeblack.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Xe Raptor SP3</h5><h5 style="color: #d0021c;">8.000.000 đ</h5></div></div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/GIANT/2025-escape-3-disc-mineralgreen_2.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Xe Thể Thao SP4</h5><h5 style="color: #d0021c;">15.000.000 đ</h5></div></div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/RAPTOR/simba-4-orangeblack.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Xe Địa Hình SP5</h5><h5 style="color: #d0021c;">11.000.000 đ</h5></div></div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/GIANT/2025-escape-3-disc-mineralgreen_2.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Xe Đường Phố SP6</h5><h5 style="color: #d0021c;">9.000.000 đ</h5></div></div>
+        </div>
+      </div>
+      <div class="swiper-button-prev btn-top nav-top-prev"></div>
+      <div class="swiper-button-next btn-top nav-top-next"></div>
+    </div>
+
+    <div style="position: relative; padding: 0 40px;">
+      <h3 style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); margin-bottom: 10px;">Ưu đãi mới nhất</h3>
+      <div class="swiper swiperBottom">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+              <img src="https://api.xedap.vn/products/GIANT/2025-escape-3-disc-mineralgreen_2.jpg" style="width:100%; height:220px; object-fit:contain;" alt="Xe đạp">
+              <div style="padding: 10px;">
+                <h5 style="font-size: 0.9rem; height: 35px; overflow: hidden;">Xe Giảm Giá SP1</h5>
+                <h5 style="color: #d0021c; font-size: 1rem;">5.000.000 đ</h5>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/RAPTOR/raptor-napa-darkgrey.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Xe Khuyến Mãi SP2</h5><h5 style="color: #d0021c;">4.500.000 đ</h5></div></div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/GIANT/2025-escape-3-disc-mineralgreen_2.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Phụ Kiện Xe SP3</h5><h5 style="color: #d0021c;">500.000 đ</h5></div></div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/RAPTOR/simba-4-orangeblack.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Nón Bảo Hiểm SP4</h5><h5 style="color: #d0021c;">300.000 đ</h5></div></div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/RAPTOR/rock-2-greyyellow_2.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Xe Trẻ Em SP5</h5><h5 style="color: #d0021c;">2.000.000 đ</h5></div></div>
+          <div class="swiper-slide"><div style="border-radius: 8px; background: #fff; padding:10px;"><img src="https://api.xedap.vn/products/BDD/hugo-4-blue.jpg" style="width:100%"><h5 style="font-size: 0.9rem;">Xe Cuộc SP6</h5><h5 style="color: #d0021c;">20.000.000 đ</h5></div></div>
+        </div>
+      </div>
+      <div class="swiper-button-prev btn-bottom nav-bottom-prev"></div>
+      <div class="swiper-button-next btn-bottom nav-bottom-next"></div>
+    </div>
+
+  </div>
+</div>
+
+<h1 style="color: rgb(255, 255, 255); background-color: rgb(0, 0, 0); padding: 10px;">XE ĐỊA HÌNH</h1>
+
+<div style="display: flex; flex-wrap: nowrap; justify-content: center; align-items: stretch; gap: 15px; padding: 20px; font-family: sans-serif; max-width: 1450px; margin: 0 auto;">
+  <div style="flex: 0 0 720px; box-sizing: border-box;">
+    <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; height: 100%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; align-items: center;">
+      <img src="https://api.xedap.vn/wp-content/uploads/2023/08/xe-dia-hinh-homepage.png" style="width: 100%; height: auto; display: block;" alt="Banner Xe Địa Hình">
+    </div>
+  </div>
+
+  <div style="flex: 1; min-width: 240px; max-width: 280px; box-sizing: border-box;">
+    <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; height: 100%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+      <img src="https://api.xedap.vn/products/MEREC/honour-300-cyan.jpg" style="width: 100%; height: auto; display: block;" alt="Xe đạp VB3">
+      <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h5 style="margin: 0 0 8px 0; font-size: 1.1rem; color: #333; line-height: 1.4;">Xe đạp Địa Hình VB3 Màu Nhạt</h5>
+          <h5>Giá : 100:000:000 đ</h5>
+          <div style="margin-bottom: 15px; color: #ffc107; font-size: 1.2rem;">
+            &#9733;&#9733;&#9733;&#9733;&#9734; <span style="color: #666; font-size: 0.9rem;">(4)</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="gioithieu.html?id=vb3" style="display: block; text-align: center; background-color: #0d6efd; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-size: 0.9rem; font-weight: 500;">Tìm hiểu thêm</a>
+          <button onclick="addToCart('Xe đạp Địa Hình VB3 Màu Nhạt', 100000000, 'https://api.xedap.vn/products/MEREC/honour-300-cyan.jpg')" style="width: 100%; background-color: #fff5f1; color: #ee4d2d; border: 1px solid #ee4d2d; padding: 8px 16px; border-radius: 4px; font-size: 0.9rem; font-weight: 500; cursor: pointer;">Thêm vào giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-width: 240px; max-width: 280px; box-sizing: border-box;">
+    <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; height: 100%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+      <img src="https://api.xedap.vn/products/RAPTOR/rally-3-bn-blackred_2.jpg" style="width: 100%; height: auto; display: block;" alt="Xe đạp VB1">
+      <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h5 style="margin: 0 0 8px 0; font-size: 1.1rem; color: #333; line-height: 1.4;">Xe đạp Địa Hình VB1 Màu Đen</h5>
+          <h5>Giá : 100:000 đ</h5>
+          <div style="margin-bottom: 15px; color: #ffc107; font-size: 1.2rem;">
+            &#9733;&#9733;&#9733;&#9734;&#9734; <span style="color: #666; font-size: 0.9rem;">(3)</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="gioithieu.html?id=vb1" style="display: block; text-align: center; background-color: #0d6efd; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-size: 0.9rem; font-weight: 500;">Tìm hiểu thêm</a>
+          <button onclick="addToCart('Xe đạp Địa Hình VB1 Màu Đen', 100000, 'https://api.xedap.vn/products/RAPTOR/rally-3-bn-blackred_2.jpg')" style="width: 100%; background-color: #fff5f1; color: #ee4d2d; border: 1px solid #ee4d2d; padding: 8px 16px; border-radius: 4px; font-size: 0.9rem; font-weight: 500; cursor: pointer;">Thêm vào giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h1 style="color: white; background-color: rgb(255, 124, 124); padding: 10px;">XE TRẺ EM</h1>
+
+<div style="display: flex; flex-wrap: nowrap; justify-content: center; align-items: stretch; gap: 15px; padding: 20px; font-family: sans-serif; max-width: 1450px; margin: 0 auto;">
+  <div style="flex: 0 0 720px; box-sizing: border-box;">
+    <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; height: 100%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; align-items: center;">
+      <img src="https://api.xedap.vn/wp-content/uploads/2023/08/xe-dap-tre-em-youth-max-bike-homepage.png" style="width: 100%; height: auto; display: block;" alt="Banner Xe Trẻ Em">
+    </div>
+  </div>
+
+  <div style="flex: 1; min-width: 240px; max-width: 280px; box-sizing: border-box;">
+    <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; height: 100%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+      <img src="https://api.xedap.vn/products/RAPTOR/simba-4-orangeblack.jpg" style="width: 100%; height: auto; display: block;" alt="Xe đạp VB5 Màu Cam">
+      <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h5 style="margin: 0 0 8px 0; font-size: 1.1rem; color: #333; line-height: 1.4;">Xe đạp VB5 Màu Cam</h5>
+          <h5>Giá : 100:000:000 đ</h5>
+          <div style="margin-bottom: 15px; color: #ffc107; font-size: 1.2rem;">
+            &#9733;&#9733;&#9733;&#9733;&#9734; <span style="color: #666; font-size: 0.9rem;">(4)</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="gioithieu.html?id=vb5" style="display: block; text-align: center; background-color: #0d6efd; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-size: 0.9rem; font-weight: 500;">Tìm hiểu thêm</a>
+          <button onclick="addToCart('Xe đạp VB5 Màu Cam', 100000000, 'https://api.xedap.vn/products/RAPTOR/simba-4-orangeblack.jpg')" style="width: 100%; background-color: #fff5f1; color: #ee4d2d; border: 1px solid #ee4d2d; padding: 8px 16px; border-radius: 4px; font-size: 0.9rem; font-weight: 500; cursor: pointer;">Thêm vào giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-width: 240px; max-width: 280px; box-sizing: border-box;">
+    <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; height: 100%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+      <img src="https://api.xedap.vn/products/RAPTOR/simba-3-lightgray.jpg" style="width: 100%; height: auto; display: block;" alt="Xe đạp Đi Học">
+      <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h5 style="margin: 0 0 8px 0; font-size: 1.1rem; color: #333; line-height: 1.4;">Xe đạp Đi Học</h5>
+          <h5>Giá : 100:000 đ</h5>
+          <div style="margin-bottom: 15px; color: #ffc107; font-size: 1.2rem;">
+            &#9733;&#9733;&#9733;&#9733;&#9733; <span style="color: #666; font-size: 0.9rem;">(5)</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="gioithieu.html?id=dihoc" style="display: block; text-align: center; background-color: #0d6efd; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-size: 0.9rem; font-weight: 500;">Tìm hiểu thêm</a>
+          <button onclick="addToCart('Xe đạp Đi Học', 100000, 'https://api.xedap.vn/products/RAPTOR/simba-3-lightgray.jpg')" style="width: 100%; background-color: #fff5f1; color: #ee4d2d; border: 1px solid #ee4d2d; padding: 8px 16px; border-radius: 4px; font-size: 0.9rem; font-weight: 500; cursor: pointer;">Thêm vào giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h1 style="color: rgb(255, 255, 255); background-color: rgb(255, 179, 3); padding: 10px;">XE GIA ĐÌNH</h1>
+
+<div style="display: flex; flex-wrap: nowrap; justify-content: center; align-items: stretch; gap: 15px; padding: 20px; font-family: sans-serif; max-width: 1450px; margin: 0 auto;">
+  <div style="flex: 0 0 720px; box-sizing: border-box;">
+    <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; height: 100%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; align-items: center;">
+      <img src="https://api.xedap.vn/wp-content/uploads/2023/08/xe-dap-the-thao-duong-pho-homepage.png" style="width: 100%; height: auto; display: block;" alt="Banner Xe Gia Đình">
+    </div>
+  </div>
+
+  <div style="flex: 1; min-width: 240px; max-width: 280px; box-sizing: border-box;">
+    <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; height: 100%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+      <img src="https://api.xedap.vn/products/GIANT/2025-escape-3-disc-mineralgreen_2.jpg" style="width: 100%; height: auto; display: block;" alt="Xe đạp đi chợ phổ biến">
+      <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h5 style="margin: 0 0 8px 0; font-size: 1.1rem; color: #333; line-height: 1.4;">Xe đạp đi chợ phổ biến</h5>
+          <h5>Giá : 1.000.000 đ</h5>
+          <div style="margin-bottom: 15px; color: #ffc107; font-size: 1.2rem;">
+            &#9733;&#9733;&#9733;&#9733;&#9733; <span style="color: #666; font-size: 0.9rem;">(5)</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="gioithieu.html?id=dicho" style="display: block; text-align: center; background-color: #0d6efd; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-size: 0.9rem; font-weight: 500;">Tìm hiểu thêm</a>
+          <button onclick="addToCart('Xe đạp đi chợ phổ biến', 1000000, 'https://api.xedap.vn/products/GIANT/2025-escape-3-disc-mineralgreen_2.jpg')" style="width: 100%; background-color: #fff5f1; color: #ee4d2d; border: 1px solid #ee4d2d; padding: 8px 16px; border-radius: 4px; font-size: 0.9rem; font-weight: 500; cursor: pointer;">Thêm vào giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-width: 240px; max-width: 280px; box-sizing: border-box;">
+    <div style="border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; height: 100%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+      <img src="https://api.xedap.vn/products/RAPTOR/rock-2-greyyellow_2.jpg" style="width: 100%; height: auto; display: block;" alt="Xe đạp Thể Dục">
+      <div style="padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h5 style="margin: 0 0 8px 0; font-size: 1.1rem; color: #333; line-height: 1.4;">Xe đạp Thể Dục</h5>
+          <h5>Giá : 100:000 đ</h5>
+          <div style="margin-bottom: 15px; color: #ffc107; font-size: 1.2rem;">
+            &#9733;&#9733;&#9733;&#9733;&#9733; <span style="color: #666; font-size: 0.9rem;">(5)</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="gioithieu.html?id=theduc" style="display: block; text-align: center; background-color: #0d6efd; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-size: 0.9rem; font-weight: 500;">Tìm hiểu thêm</a>
+          <button onclick="addToCart('Xe đạp Thể Dục', 100000, 'https://api.xedap.vn/products/RAPTOR/rock-2-greyyellow_2.jpg')" style="width: 100%; background-color: #fff5f1; color: #ee4d2d; border: 1px solid #ee4d2d; padding: 8px 16px; border-radius: 4px; font-size: 0.9rem; font-weight: 500; cursor: pointer;">Thêm vào giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="display: flex; gap: 80px; font-family: sans-serif; padding: 20px;">
+  <div>
+    <h3>HOTLINE</h3>
+    <p>Tư vấn, bán hàng: 1800 9473</p>
+  </div>
+
+  <div>
+    <h3>CÔNG TY</h3>
+    <p>Giới thiệu</p>
+    <p>Hệ thống cửa hàng</p>
+    <p>Liên hệ</p>
+    <p>Tin tức</p>
+    <p>Tuyển dụng</p>
+  </div>
+
+  <div>
+    <h3>CHÍNH SÁCH</h3>
+    <p>Hướng dẫn trả góp</p>
+    <p>Chế độ bảo hành</p>
+    <p>Chính sách bán hàng</p>
+    <p>Khuyến mãi</p>
+    <p>Chính sách bảo mật thông tin</p>
+    <p>Chính sách giải quyết khiếu nại</p>
+  </div>
+</div>
+
+<!-- Giao diện Ngăn kéo Giỏ hàng -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header bg-primary text-white">
+    <h5 class="offcanvas-title" id="cartOffcanvasLabel">Giỏ Hàng Của Bạn</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column justify-content-between">
+    <div id="cart-items-list" style="overflow-y: auto; max-height: 70vh;"></div>
+    <div class="border-top pt-3 mt-3">
+      <div id="member-discount-info" class="d-flex justify-content-between align-items-center mb-2 text-success small fw-bold" style="display: none !important;">
+        <span id="member-discount-label">Ưu đãi hội viên:</span>
+        <span id="member-discount-amount">- 0 đ</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="fw-bold fs-5">Tổng cộng:</span>
+        <span id="cart-total-price" class="fw-bold fs-5 text-danger">0 đ</span>
+      </div>
+      <button onclick="checkout()" class="btn btn-success w-100 py-2 fw-bold">Thanh Toán Ngay</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Coi Hạng Hội Viên -->
+<div class="modal fade" id="memberRankModal" tabindex="-1" aria-labelledby="memberRankModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="memberRankModalLabel">🏅 Hạng Hội Viên Của Tôi</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="member-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="cart.js"></script>
+
+<script>
+  new Swiper('.swiperTop', {
+    slidesPerView: 5,
+    spaceBetween: 15,
+    slidesPerGroup: 1,
+    loop: true,
+    navigation: {
+      nextEl: '.nav-top-next',
+      prevEl: '.nav-top-prev',
+    },
+    breakpoints: {
+      320: { slidesPerView: 1 },
+      768: { slidesPerView: 3 },
+      1200: { slidesPerView: 5 }
+    }
+  });
+
+  new Swiper('.swiperBottom', {
+    slidesPerView: 5,
+    spaceBetween: 15,
+    slidesPerGroup: 1,
+    loop: true,
+    navigation: {
+      nextEl: '.nav-bottom-next',
+      prevEl: '.nav-bottom-prev',
+    },
+    breakpoints: {
+      320: { slidesPerView: 1 },
+      768: { slidesPerView: 3 },
+      1200: { slidesPerView: 5 }
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu Sản Phẩm</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f5f5f5; padding: 20px; }
+        .btn-home { position: fixed; top: 20px; left: 20px; background-color: #333; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-size: 14px; font-weight: bold; }
+        .btn-home:hover { background-color: #555; }
+        .product-container { background-color: #ffffff; max-width: 850px; width: 100%; display: flex; gap: 30px; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .product-image { flex: 1; display: flex; justify-content: center; align-items: center; background-color: #fff; border: 1px solid #eee; border-radius: 6px; min-height: 300px; padding: 10px; }
+        .product-image img { max-width: 100%; height: auto; border-radius: 6px; }
+        .product-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .brand { font-size: 14px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+        .title { font-size: 24px; color: #333; margin-bottom: 12px; }
+        .price-box { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .current-price { font-size: 22px; font-weight: bold; color: #d0011b; }
+        .discount { background-color: #ffeef0; color: #d0011b; padding: 2px 6px; font-size: 12px; font-weight: bold; border-radius: 2px; }
+        .description { font-size: 15px; color: #555; line-height: 1.6; margin-bottom: 20px; }
+        .buttons { display: flex; gap: 12px; }
+        .btn { flex: 1; padding: 12px; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: center; }
+        .btn-add { background-color: #fff5f1; color: #ee4d2d; border: 1px solid #ee4d2d; }
+        .btn-add:hover { background-color: #ffeae2; }
+        .btn-buy { background-color: #ee4d2d; color: white; }
+        .btn-buy:hover { background-color: #d74426; }
+    </style>
+</head>
+<body>
+
+    <a href="main.html" class="btn-home">← Về Home</a>
+
+    <div class="product-container">
+        <div class="product-image">
+            <img id="sp-img" src="" alt="Hình sản phẩm">
+        </div>
+
+        <div class="product-info">
+            <div class="brand" id="sp-brand">Hãng: ...</div>
+            <h1 class="title" id="sp-name">Tên sản phẩm</h1>
+            
+            <div class="price-box">
+                <span class="current-price" id="sp-price">0 đ</span>
+                <span class="discount" id="sp-discount">Giảm giá</span>
+            </div>
+
+            <p class="description" id="sp-desc">Mô tả sản phẩm...</p>
+            
+            <div id="sp-rating" style="margin-bottom: 20px; color: #ffc107; font-size: 1.2rem;"></div>
+
+            <div class="buttons">
+                <button class="btn btn-add" id="btn-add-cart">Thêm vào giỏ hàng</button>
+                <button class="btn btn-buy" id="btn-buy-now">Mua ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nhúng file giỏ hàng -->
+    <script src="cart.js"></script>
+    <script>
+        // 1. Kho dữ liệu của tất cả sản phẩm trên web
+        const danhSachXe = {
+            "vb3": {
+                brand: "Hãng: MEREC",
+                name: "Xe đạp Địa Hình VB3 Màu Nhạt",
+                price: 100000000,
+                discount: "Giảm 20%",
+                img: "https://api.xedap.vn/products/MEREC/honour-300-cyan.jpg",
+                desc: "Xe đạp địa hình khung nhôm siêu nhẹ, bộ truyền động Shimano mượt mà, chuyên trị các cung đường đồi núi gồ ghề.",
+                rating: "&#9733;&#9733;&#9733;&#9733;&#9734; <span style='color:#666; font-size:0.9rem;'>(4)</span>"
+            },
+            "vb1": {
+                brand: "Hãng: RAPTOR",
+                name: "Xe đạp Địa Hình VB1 Màu Đen",
+                price: 2800000,
+                discount: "Giảm 15%",
+                img: "https://api.xedap.vn/products/RAPTOR/rally-3-bn-blackred_2.jpg",
+                desc: "Thiết kế thể thao mạnh mẽ với tông đen đỏ cá tính, trang bị sẵn baga sau tiện lợi và phuộc nhún êm ái.",
+                rating: "&#9733;&#9733;&#9733;&#9734;&#9734; <span style='color:#666; font-size:0.9rem;'>(3)</span>"
+            },
+            "vb5": {
+                brand: "Hãng: Vinbike",
+                name: "Xe đạp VB5 Màu Cam",
+                price: 100000000,
+                discount: "Giảm 50%",
+                img: "https://api.xedap.vn/products/RAPTOR/simba-4-orangeblack.jpg",
+                desc: "Một mặt hàng mới của Vinbike, mang tên VB5 hiện đang được ưa chuộng ở miền Bắc với màu cam nổi bật.",
+                rating: "&#9733;&#9733;&#9733;&#9733;&#9734; <span style='color:#666; font-size:0.9rem;'>(4)</span>"
+            },
+            "dihoc": {
+                brand: "Hãng: RAPTOR",
+                name: "Xe đạp Đi Học",
+                price: 100000,
+                discount: "Hot Sale",
+                img: "https://api.xedap.vn/products/RAPTOR/simba-3-lightgray.jpg",
+                desc: "Mẫu xe nhỏ gọn, bền bỉ, yên xe êm ái điều chỉnh độ cao linh hoạt, phù hợp cho học sinh đi học hàng ngày.",
+                rating: "&#9733;&#9733;&#9733;&#9733;&#9733; <span style='color:#666; font-size:0.9rem;'>(5)</span>"
+            },
+            "dicho": {
+                brand: "Hãng: GIANT",
+                name: "Xe đạp đi chợ phổ biến",
+                price: 1000000,
+                discount: "Giảm 10%",
+                img: "https://api.xedap.vn/products/GIANT/2025-escape-3-disc-mineralgreen_2.jpg",
+                desc: "Dòng xe đường phố thanh lịch của Giant, tư thế ngồi thẳng lưng thoải mái, dễ dàng di chuyển trong đô thị.",
+                rating: "&#9733;&#9733;&#9733;&#9733;&#9733; <span style='color:#666; font-size:0.9rem;'>(5)</span>"
+            },
+            "theduc": {
+                brand: "Hãng: RAPTOR",
+                name: "Xe đạp Thể Dục",
+                price: 100000,
+                discount: "Giảm 30%",
+                img: "https://api.xedap.vn/products/RAPTOR/rock-2-greyyellow_2.jpg",
+                desc: "Lựa chọn lý tưởng để rèn luyện sức khỏe mỗi sáng, hệ thống phanh đĩa an toàn và lốp bám đường tốt.",
+                rating: "&#9733;&#9733;&#9733;&#9733;&#9733; <span style='color:#666; font-size:0.9rem;'>(5)</span>"
+            }
+        };
+
+        // 2. Lấy mã 'id' trên thanh địa chỉ URL (ví dụ: gioithieu.html?id=vb3)
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id') || 'vb5'; // Nếu vào thẳng không có id thì mặc định hiện vb5
+        const xe = danhSachXe[productId] || danhSachXe['vb5'];
+
+        // 3. Đổ dữ liệu của chiếc xe đó ra giao diện
+        document.title = xe.name;
+        document.getElementById('sp-img').src = xe.img;
+        document.getElementById('sp-brand').innerText = xe.brand;
+        document.getElementById('sp-name').innerText = xe.name;
+        document.getElementById('sp-price').innerText = xe.price.toLocaleString('vi-VN') + ' đ';
+        document.getElementById('sp-discount').innerText = xe.discount;
+        document.getElementById('sp-desc').innerText = xe.desc;
+        document.getElementById('sp-rating').innerHTML = xe.rating;
+
+        // 4. Gắn chức năng Giỏ hàng cho đúng chiếc xe đang xem
+        document.getElementById('btn-add-cart').onclick = function() {
+            addToCart(xe.name, xe.price, xe.img);
+        };
+
+        document.getElementById('btn-buy-now').onclick = function() {
+            addToCart(xe.name, xe.price, xe.img);
+            window.location.href = 'main.html';
+        };
+    </script>
+</body>
+</html>
